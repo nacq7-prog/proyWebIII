@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
-const API_CATALOGOS = 'http://localhost:3001/api/catalogos';
+const API_CATALOGOS = `${API_BASE}/api/catalogos`;
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001'; 
 
 export default function Catalogos({
   cuentasGlobales = [],

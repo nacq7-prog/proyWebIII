@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
-const API_REEMBOLSOS = 'http://localhost:3001/api/reembolsos';
+const API_REEMBOLSOS = `${API_BASE}/api/reembolsos`;
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
 export default function Reembolsos({
   userName = 'Nashca Cornejo',

@@ -156,8 +156,8 @@ app.use('/api/solicitudes', solicitudRutas);
 app.use('/api/reembolsos', reembolsoRutas);
 app.use('/api/catalogos', catalogoRutas);
 
-const PUERTO = 3001;
+const PUERTO = process.env.PORT || 3001;
 app.listen(PUERTO, () => {
-  console.log(`Servidor corriendo en http://localhost:${PUERTO}`);
-  console.log(`Swagger disponible en http://localhost:${PUERTO}/api-docs`);
+  console.log(`Servidor corriendo en puerto ${PUERTO}`);
+  console.log(`Swagger disponible en /api-docs`);
 });

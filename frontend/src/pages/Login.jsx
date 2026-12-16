@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import axios from 'axios';
 import PasswordMeter, { evaluarFuerzaPassword } from '../components/PasswordMeter';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
-const API_AUTH = 'http://localhost:3001/api/auth';
+const API_AUTH = `${API_BASE}/api/auth`;
 
 function generarCaptcha() {
   const a = Math.floor(Math.random() * 8) + 2;

@@ -49,13 +49,14 @@ function Reportes({
   const [descargando, setDescargando] = useState(false);
 
   const chartRef = useRef(null);
+  const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
   useEffect(() => {
     const cargar = async () => {
       try {
         const [resSol, resReemb] = await Promise.allSettled([
-          axios.get('http://localhost:3001/api/solicitudes'),
-          axios.get('http://localhost:3001/api/reembolsos'),
+          axios.get(`${API_BASE}/api/solicitudes`),
+          axios.get(`${API_BASE}/api/reembolsos`),
         ]);
 
         if (resSol.status === 'fulfilled' && Array.isArray(resSol.value.data)) {

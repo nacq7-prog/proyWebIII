@@ -9,9 +9,10 @@ import BandejaRevision from './pages/BandejaRevision';
 import Catalogos from './pages/Catalogos';
 import Reportes from './pages/Reportes';
 import Bitacora from './pages/Bitacora';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
-const API_SOLICITUDES = 'http://localhost:3001/api/solicitudes';
-const API_AUTH = 'http://localhost:3001/api/auth';
+const API_SOLICITUDES = `${API_BASE}/api/solicitudes`;
+const API_AUTH = `${API_BASE}/api/auth`;
 
 function App() {
   const [usuario, setUsuario] = useState(null);

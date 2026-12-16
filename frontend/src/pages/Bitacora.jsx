@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
 function Bitacora() {
   const [registros, setRegistros] = useState([]);
