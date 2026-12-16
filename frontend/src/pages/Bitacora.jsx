@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const API_BASE = import.meta.env.VITE_API_URL || 'https://proywebiii.onrender.com';
 
 function Bitacora() {
   const [registros, setRegistros] = useState([]);
 
   useEffect(() => {
     const cargar = async () => {
-      const res = await axios.get('http://localhost:3001/api/auth/bitacora');
+      const res = await axios.get(`${API_BASE}/api/auth/bitacora`);
       setRegistros(res.data);
     };
     cargar();

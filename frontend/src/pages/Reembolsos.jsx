@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 const API_REEMBOLSOS = `${API_BASE}/api/reembolsos`;
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const API_BASE = import.meta.env.VITE_API_URL || 'VITE_API_URL';
 
 export default function Reembolsos({
   userName = 'Nashca Cornejo',
@@ -210,8 +210,8 @@ export default function Reembolsos({
       setItems([crearFilaInicial()]);
     } catch (error) {
       setErrorMsg(
-        'Error de conexión con el servidor (http://localhost:3001). Verifica que el backend esté encendido.'
-      );
+  'Error de conexión con el servidor (https://proywebiii.onrender.com). Verifica que el backend esté encendido.'
+);
     } finally {
       setGuardando(false);
     }

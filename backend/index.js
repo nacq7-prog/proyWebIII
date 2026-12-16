@@ -22,7 +22,7 @@ const swaggerSpec = {
   },
   servers: [
     {
-      url: 'http://localhost:3001',
+      url: 'VITE_API_URL',
       description: 'Servidor local de desarrollo',
     },
   ],
