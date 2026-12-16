@@ -33,7 +33,7 @@ export const registrarReembolso = async (req, res) => {
       solicitud_id: solicitud_id || null,
       usuario_id: usuario_id || null,
       total: Number(total || 0),
-      estado: estado || 'Pendiente Finanzas',
+      estado: estado || 'Pendiente',
       observacion: observacion || '',
       items: items || detalles || [],
     });
