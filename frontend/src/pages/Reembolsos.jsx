@@ -210,8 +210,8 @@ export default function Reembolsos({
       setItems([crearFilaInicial()]);
     } catch (error) {
       setErrorMsg(
-  'Error de conexión con el servidor (https://proywebiii.onrender.com). Verifica que el backend esté encendido.'
-);
+        'Error de conexión con el servidor (https://proywebiii.onrender.com). Verifica que el backend esté encendido.'
+      );
     } finally {
       setGuardando(false);
     }
@@ -224,9 +224,28 @@ export default function Reembolsos({
 
   const misReembolsos = reembolsos.filter((r) => r.solicitante === userName);
 
+  const inputStyle = {
+    width: '100%',
+    padding: '7px 8px',
+    marginTop: '4px',
+    boxSizing: 'border-box',
+    minWidth: 0,
+    borderRadius: '4px',
+    border: '1px solid #cbd5e1',
+  };
+
   return (
-    <div style={{ maxWidth: '1150px', margin: '0 auto' }}>
-      <h2 style={{ color: '#1e3a8a' }}>
+    <div
+      style={{
+        maxWidth: '1150px',
+        width: '100%',
+        margin: '0 auto',
+        padding: '0 10px 24px',
+        boxSizing: 'border-box',
+        overflowX: 'hidden',
+      }}
+    >
+      <h2 style={{ color: '#1e3a8a', marginTop: 0 }}>
         Reembolsos, Comprobantes y Asignación por Class
       </h2>
       <p style={{ color: '#555' }}>
@@ -243,6 +262,7 @@ export default function Reembolsos({
             padding: '10px',
             borderRadius: '6px',
             marginBottom: '15px',
+            boxSizing: 'border-box',
           }}
         >
           ⚠️ {errorMsg}
@@ -258,6 +278,7 @@ export default function Reembolsos({
             padding: '10px',
             borderRadius: '6px',
             marginBottom: '15px',
+            boxSizing: 'border-box',
           }}
         >
           ✅ {exitoMsg}
@@ -267,10 +288,12 @@ export default function Reembolsos({
       <div
         style={{
           background: '#f8fafc',
-          padding: '20px',
+          padding: '16px',
           borderRadius: '8px',
           border: '1px solid #cbd5e1',
           marginBottom: '30px',
+          boxSizing: 'border-box',
+          width: '100%',
         }}
       >
         <h3
@@ -278,6 +301,7 @@ export default function Reembolsos({
             borderBottom: '2px solid #e2e8f0',
             paddingBottom: '8px',
             color: '#0f172a',
+            marginTop: 0,
           }}
         >
           {editId
@@ -288,12 +312,12 @@ export default function Reembolsos({
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr 1fr',
-            gap: '15px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+            gap: '12px',
             marginBottom: '20px',
           }}
         >
-          <div>
+          <div style={{ minWidth: 0 }}>
             <label style={{ fontSize: '13px', fontWeight: 'bold' }}>
               Solicitante:
             </label>
@@ -302,15 +326,13 @@ export default function Reembolsos({
               disabled
               value={userName}
               style={{
-                width: '100%',
-                padding: '8px',
-                marginTop: '4px',
+                ...inputStyle,
                 background: '#e2e8f0',
               }}
             />
           </div>
 
-          <div>
+          <div style={{ minWidth: 0 }}>
             <label style={{ fontSize: '13px', fontWeight: 'bold' }}>
               Fecha de Emisión:
             </label>
@@ -319,15 +341,13 @@ export default function Reembolsos({
               disabled
               value={fechaHoy}
               style={{
-                width: '100%',
-                padding: '8px',
-                marginTop: '4px',
+                ...inputStyle,
                 background: '#e2e8f0',
               }}
             />
           </div>
 
-          <div>
+          <div style={{ minWidth: 0 }}>
             <label style={{ fontSize: '13px', fontWeight: 'bold' }}>
               Monto Total a Reembolsar:
             </label>
@@ -336,9 +356,7 @@ export default function Reembolsos({
               disabled
               value={`$ ${totalReembolso.toFixed(2)} USD`}
               style={{
-                width: '100%',
-                padding: '8px',
-                marginTop: '4px',
+                ...inputStyle,
                 background: '#dcfce7',
                 fontWeight: 'bold',
                 color: '#15803d',
@@ -367,16 +385,21 @@ export default function Reembolsos({
                 style={{
                   background: '#fff',
                   border: '1px solid #cbd5e1',
-                  padding: '15px',
+                  padding: '14px',
                   borderRadius: '6px',
                   marginBottom: '15px',
+                  boxSizing: 'border-box',
+                  width: '100%',
                 }}
               >
                 <div
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
-                    marginBottom: '10px',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: '8px',
+                    marginBottom: '12px',
                     fontWeight: 'bold',
                     fontSize: '14px',
                     color: '#1e3a8a',
@@ -391,7 +414,7 @@ export default function Reembolsos({
                         backgroundColor: '#dc2626',
                         color: 'white',
                         border: 'none',
-                        padding: '3px 8px',
+                        padding: '4px 10px',
                         borderRadius: '4px',
                         cursor: 'pointer',
                         fontSize: '12px',
@@ -405,12 +428,12 @@ export default function Reembolsos({
                 <div
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: '1fr 1fr 1fr',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
                     gap: '10px',
-                    marginBottom: '10px',
+                    marginBottom: '12px',
                   }}
                 >
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <label style={{ fontSize: '12px', fontWeight: 'bold' }}>
                       Proyecto / Class:
                     </label>
@@ -419,11 +442,7 @@ export default function Reembolsos({
                       onChange={(e) =>
                         handleChangeItem(item.id, 'classCode', e.target.value)
                       }
-                      style={{
-                        width: '100%',
-                        padding: '6px',
-                        marginTop: '2px',
-                      }}
+                      style={inputStyle}
                     >
                       {proyectosDisponibles.map((cl, i) => (
                         <option key={i} value={cl}>
@@ -433,7 +452,7 @@ export default function Reembolsos({
                     </select>
                   </div>
 
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <label style={{ fontSize: '12px', fontWeight: 'bold' }}>
                       Cuenta Contable (Módulo 7):
                     </label>
@@ -442,11 +461,7 @@ export default function Reembolsos({
                       onChange={(e) =>
                         handleChangeItem(item.id, 'cuenta', e.target.value)
                       }
-                      style={{
-                        width: '100%',
-                        padding: '6px',
-                        marginTop: '2px',
-                      }}
+                      style={inputStyle}
                     >
                       {cuentasPermitidas.map((c, i) => (
                         <option key={i} value={c}>
@@ -456,7 +471,7 @@ export default function Reembolsos({
                     </select>
                   </div>
 
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <label style={{ fontSize: '12px', fontWeight: 'bold' }}>
                       Tipo Respaldo:
                     </label>
@@ -469,11 +484,7 @@ export default function Reembolsos({
                           e.target.value
                         )
                       }
-                      style={{
-                        width: '100%',
-                        padding: '6px',
-                        marginTop: '2px',
-                      }}
+                      style={inputStyle}
                     >
                       <option value="Factura">Factura Oficial</option>
                       <option value="Recibo">Recibo / Recibo Simple</option>
@@ -484,12 +495,12 @@ export default function Reembolsos({
                 <div
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: '1fr 1fr 1.5fr 1fr 1.5fr',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
                     gap: '10px',
                     alignItems: 'end',
                   }}
                 >
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <label style={{ fontSize: '12px', fontWeight: 'bold' }}>
                       # Nro. Comprobante:
                     </label>
@@ -505,15 +516,11 @@ export default function Reembolsos({
                           e.target.value
                         )
                       }
-                      style={{
-                        width: '100%',
-                        padding: '6px',
-                        marginTop: '2px',
-                      }}
+                      style={inputStyle}
                     />
                   </div>
 
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <label style={{ fontSize: '12px', fontWeight: 'bold' }}>
                       Fecha del Gasto:
                     </label>
@@ -524,15 +531,11 @@ export default function Reembolsos({
                       onChange={(e) =>
                         handleChangeItem(item.id, 'fechaGasto', e.target.value)
                       }
-                      style={{
-                        width: '100%',
-                        padding: '6px',
-                        marginTop: '2px',
-                      }}
+                      style={inputStyle}
                     />
                   </div>
 
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <label style={{ fontSize: '12px', fontWeight: 'bold' }}>
                       Descripción del Gasto:
                     </label>
@@ -544,15 +547,11 @@ export default function Reembolsos({
                       onChange={(e) =>
                         handleChangeItem(item.id, 'descripcion', e.target.value)
                       }
-                      style={{
-                        width: '100%',
-                        padding: '6px',
-                        marginTop: '2px',
-                      }}
+                      style={inputStyle}
                     />
                   </div>
 
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <label style={{ fontSize: '12px', fontWeight: 'bold' }}>
                       Monto ($ USD):
                     </label>
@@ -564,15 +563,11 @@ export default function Reembolsos({
                       onChange={(e) =>
                         handleChangeItem(item.id, 'monto', e.target.value)
                       }
-                      style={{
-                        width: '100%',
-                        padding: '6px',
-                        marginTop: '2px',
-                      }}
+                      style={inputStyle}
                     />
                   </div>
 
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <label
                       style={{
                         fontSize: '12px',
@@ -589,7 +584,9 @@ export default function Reembolsos({
                       style={{
                         width: '100%',
                         fontSize: '11px',
-                        marginTop: '2px',
+                        marginTop: '4px',
+                        boxSizing: 'border-box',
+                        minWidth: 0,
                       }}
                     />
                     {item.archivoPreview && (
@@ -618,6 +615,8 @@ export default function Reembolsos({
             style={{
               display: 'flex',
               justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '10px',
               marginTop: '15px',
             }}
           >
@@ -628,7 +627,7 @@ export default function Reembolsos({
                 backgroundColor: '#2563eb',
                 color: 'white',
                 border: 'none',
-                padding: '8px 15px',
+                padding: '9px 15px',
                 borderRadius: '4px',
                 cursor: 'pointer',
                 fontWeight: 'bold',
@@ -637,7 +636,7 @@ export default function Reembolsos({
               ➕ Agregar Otro Ítem de Gasto
             </button>
 
-            <div style={{ display: 'flex', gap: '10px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
               <button
                 type="submit"
                 disabled={guardando}
@@ -645,7 +644,7 @@ export default function Reembolsos({
                   backgroundColor: guardando ? '#94a3b8' : '#16a34a',
                   color: 'white',
                   border: 'none',
-                  padding: '10px 25px',
+                  padding: '10px 20px',
                   borderRadius: '4px',
                   cursor: guardando ? 'not-allowed' : 'pointer',
                   fontWeight: 'bold',
@@ -683,130 +682,142 @@ export default function Reembolsos({
       </div>
 
       <h3>Mis Rendiciones y Reembolsos Solicitados</h3>
-      <table
-        style={{
-          width: '100%',
-          borderCollapse: 'collapse',
-          background: 'white',
-          border: '1px solid #cbd5e1',
-        }}
-      >
-        <thead>
-          <tr
-            style={{ background: '#1e3a8a', color: 'white', textAlign: 'left' }}
-          >
-            <th style={{ padding: '10px' }}>Código</th>
-            <th style={{ padding: '10px' }}>Fecha</th>
-            <th style={{ padding: '10px' }}>Ítems</th>
-            <th style={{ padding: '10px' }}>Total ($ USD)</th>
-            <th style={{ padding: '10px' }}>Estado</th>
-            <th style={{ padding: '10px' }}>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          {misReembolsos.length === 0 ? (
-            <tr>
-              <td
-                colSpan="6"
-                style={{
-                  textAlign: 'center',
-                  padding: '20px',
-                  color: '#64748b',
-                }}
-              >
-                No tiene reembolsos registrados.
-              </td>
+      <div style={{ width: '100%', overflowX: 'auto' }}>
+        <table
+          style={{
+            width: '100%',
+            minWidth: '560px',
+            borderCollapse: 'collapse',
+            background: 'white',
+            border: '1px solid #cbd5e1',
+          }}
+        >
+          <thead>
+            <tr
+              style={{ background: '#1e3a8a', color: 'white', textAlign: 'left' }}
+            >
+              <th style={{ padding: '10px' }}>Código</th>
+              <th style={{ padding: '10px' }}>Fecha</th>
+              <th style={{ padding: '10px' }}>Ítems</th>
+              <th style={{ padding: '10px' }}>Total ($ USD)</th>
+              <th style={{ padding: '10px' }}>Estado</th>
+              <th style={{ padding: '10px' }}>Acciones</th>
             </tr>
-          ) : (
-            misReembolsos.map((r) => {
-              const esObservado = (r.estado || '').includes('Observado');
-              const esModificable =
-                r.estado === 'Pendiente Finanzas' || esObservado;
-
-              return (
-                <tr
-                  key={r.id}
+          </thead>
+          <tbody>
+            {misReembolsos.length === 0 ? (
+              <tr>
+                <td
+                  colSpan="6"
                   style={{
-                    borderBottom: '1px solid #e2e8f0',
-                    opacity: r.estado === 'Anulado' ? 0.5 : 1,
+                    textAlign: 'center',
+                    padding: '20px',
+                    color: '#64748b',
                   }}
                 >
-                  <td style={{ padding: '10px', fontWeight: 'bold' }}>
-                    {r.codigo || r.id}
-                  </td>
-                  <td style={{ padding: '10px' }}>{r.fecha}</td>
-                  <td style={{ padding: '10px' }}>
-                    {r.detalles ? r.detalles.length : 1} ítems
-                  </td>
-                  <td style={{ padding: '10px', fontWeight: 'bold' }}>
-                    ${parseFloat(r.total || 0).toFixed(2)} USD
-                  </td>
-                  <td style={{ padding: '10px' }}>
-                    <span
-                      style={{
-                        padding: '4px 8px',
-                        borderRadius: '4px',
-                        fontSize: '12px',
-                        fontWeight: 'bold',
-                        background:
-                          r.estado === 'Aprobado'
-                            ? '#dcfce7'
-                            : esObservado
-                            ? '#fee2e2'
-                            : '#fef3c7',
-                        color:
-                          r.estado === 'Aprobado'
-                            ? '#15803d'
-                            : esObservado
-                            ? '#991b1b'
-                            : '#b45309',
-                      }}
-                    >
-                      {r.estado}
-                    </span>
-                  </td>
-                  <td style={{ padding: '10px', display: 'flex', gap: '6px' }}>
-                    {esObservado && (
-                      <button
-                        onClick={() => handleCargarEdicion(r)}
+                  No tiene reembolsos registrados.
+                </td>
+              </tr>
+            ) : (
+              misReembolsos.map((r) => {
+                const esObservado = (r.estado || '').includes('Observado');
+                const esModificable =
+                  r.estado === 'Pendiente' ||
+                  r.estado === 'Pendiente Finanzas' ||
+                  esObservado;
+
+                return (
+                  <tr
+                    key={r.id}
+                    style={{
+                      borderBottom: '1px solid #e2e8f0',
+                      opacity: r.estado === 'Anulado' ? 0.5 : 1,
+                    }}
+                  >
+                    <td style={{ padding: '10px', fontWeight: 'bold' }}>
+                      {r.codigo || r.id}
+                    </td>
+                    <td style={{ padding: '10px' }}>{r.fecha}</td>
+                    <td style={{ padding: '10px' }}>
+                      {r.detalles ? r.detalles.length : 1} ítems
+                    </td>
+                    <td style={{ padding: '10px', fontWeight: 'bold' }}>
+                      ${parseFloat(r.total || 0).toFixed(2)} USD
+                    </td>
+                    <td style={{ padding: '10px' }}>
+                      <span
                         style={{
-                          backgroundColor: '#d97706',
-                          color: 'white',
-                          border: 'none',
                           padding: '4px 8px',
                           borderRadius: '4px',
-                          cursor: 'pointer',
                           fontSize: '12px',
                           fontWeight: 'bold',
+                          background:
+                            r.estado === 'Aprobado'
+                              ? '#dcfce7'
+                              : esObservado
+                              ? '#fee2e2'
+                              : '#fef3c7',
+                          color:
+                            r.estado === 'Aprobado'
+                              ? '#15803d'
+                              : esObservado
+                              ? '#991b1b'
+                              : '#b45309',
                         }}
                       >
-                        ✏️ Corregir
-                      </button>
-                    )}
+                        {r.estado}
+                      </span>
+                    </td>
+                    <td
+                      style={{
+                        padding: '10px',
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: '6px',
+                      }}
+                    >
+                      {esObservado && (
+                        <button
+                          onClick={() => handleCargarEdicion(r)}
+                          style={{
+                            backgroundColor: '#d97706',
+                            color: 'white',
+                            border: 'none',
+                            padding: '4px 8px',
+                            borderRadius: '4px',
+                            cursor: 'pointer',
+                            fontSize: '12px',
+                            fontWeight: 'bold',
+                          }}
+                        >
+                          ✏️ Corregir
+                        </button>
+                      )}
 
-                    {esModificable && (
-                      <button
-                        onClick={() => onAnularReembolso(r.id)}
-                        style={{
-                          backgroundColor: '#dc2626',
-                          color: 'white',
-                          border: 'none',
-                          padding: '4px 8px',
-                          borderRadius: '4px',
-                          cursor: 'pointer',
-                          fontSize: '12px',
-                        }}
-                      >
-                        Anular
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              );
-            })
-          )}
-        </tbody>
-      </table>
+                      {esModificable && (
+                        <button
+                          onClick={() => onAnularReembolso(r.id)}
+                          style={{
+                            backgroundColor: '#dc2626',
+                            color: 'white',
+                            border: 'none',
+                            padding: '4px 8px',
+                            borderRadius: '4px',
+                            cursor: 'pointer',
+                            fontSize: '12px',
+                          }}
+                        >
+                          Anular
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
