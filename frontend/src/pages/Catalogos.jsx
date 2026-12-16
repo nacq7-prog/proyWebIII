@@ -42,25 +42,24 @@ export default function Catalogos({
     setGuardando(true);
     try {
       const resp = await fetch(API_CATALOGOS, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          tipo: 'cuenta',
-          codigo: codigoLimpio,
-          nombre: nombreCompleto,
-          activo: 1,
-        }),
-      });
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tipo: 'cuenta',
+        codigo: codigoLimpio,
+        nombre: nombreCompleto,
+        activo: 1,
+      }),
+    });
 
-      const data = await resp.json();
-      if (!resp.ok) {
-        setErrorMsg(
-          data.mensaje || 'No se pudo guardar la cuenta en la base de datos.'
-        );
-        setGuardando(false);
-        return;
-      }
-
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      setErrorMsg(
+        data.mensaje || data.error || `Error ${resp.status} al guardar la cuenta.`
+      );
+      setGuardando(false);
+      return;
+    }
       if (onAgregarCuenta) {
         onAgregarCuenta({
           id: data.catalogo?.id || Date.now(),
