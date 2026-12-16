@@ -118,7 +118,7 @@ const cargarSolicitudes = async (usuarioActual = usuario) => {
   const handleCrearReembolso = (nuevoReembolso) => {
     const creado = {
       id: `RMB-${String(reembolsos.length + 1).padStart(4, '0')}`,
-      estado: 'Pendiente Finanzas',
+      estado: 'Pendiente',
       ...nuevoReembolso,
     };
     setReembolsos([creado, ...reembolsos]);

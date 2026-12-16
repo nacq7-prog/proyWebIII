@@ -176,7 +176,7 @@ export default function Reembolsos({
           solicitud_id: null,
           usuario_id: userId,
           total: totalReembolso,
-          estado: 'Pendiente Finanzas',
+          estado: 'Pendiente',
           observacion: `Solicitante: ${userName} | Fecha: ${fechaHoy}`,
           items: items,
         }),
@@ -199,7 +199,7 @@ export default function Reembolsos({
           solicitante: userName,
           fecha: fechaHoy,
           total: totalReembolso,
-          estado: 'Pendiente Finanzas',
+          estado: 'Pendiente',
           detalles: items,
         });
       }
