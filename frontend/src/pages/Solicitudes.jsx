@@ -56,7 +56,16 @@ export default function Solicitudes({
   };
 
   return (
-    <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+    <div
+      style={{
+        maxWidth: '1000px',
+        width: '100%',
+        margin: '0 auto',
+        padding: '0 10px 24px',
+        boxSizing: 'border-box',
+        overflowX: 'hidden',
+      }}
+    >
       <h2 style={{ color: '#1e3a8a' }}>Gestión de Solicitudes y Flujo de Aprobaciones</h2>
 
       {errorMsg && (
@@ -74,7 +83,7 @@ export default function Solicitudes({
         </div>
       )}
 
-      <div className="card-panel" style={{ marginBottom: '24px' }}>
+      <div className="card-panel" style={{ marginBottom: '24px', boxSizing: 'border-box' }}>
         <h3 style={{ marginTop: 0 }}>
           {editId ? `Corregir y Reenviar Solicitud #${editId}` : 'Nueva Solicitud de Avance de Efectivo'}
         </h3>
@@ -83,31 +92,43 @@ export default function Solicitudes({
           onSubmit={handleGuardar}
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
             gap: '14px',
           }}
         >
-          <div>
+          <div style={{ minWidth: 0 }}>
             <label style={{ fontSize: '13px', fontWeight: 'bold' }}>Solicitante:</label>
             <input
               type="text"
               disabled
               value={userName}
-              style={{ width: '100%', padding: '8px', marginTop: '4px', background: '#e2e8f0' }}
+              style={{
+                width: '100%',
+                padding: '8px',
+                marginTop: '4px',
+                background: '#e2e8f0',
+                boxSizing: 'border-box',
+              }}
             />
           </div>
 
-          <div>
+          <div style={{ minWidth: 0 }}>
             <label style={{ fontSize: '13px', fontWeight: 'bold' }}>Cuenta Contable:</label>
             <input
               type="text"
               disabled
               value={cuentaDefecto}
-              style={{ width: '100%', padding: '8px', marginTop: '4px', background: '#e2e8f0' }}
+              style={{
+                width: '100%',
+                padding: '8px',
+                marginTop: '4px',
+                background: '#e2e8f0',
+                boxSizing: 'border-box',
+              }}
             />
           </div>
 
-          <div>
+          <div style={{ minWidth: 0 }}>
             <label style={{ fontSize: '13px', fontWeight: 'bold' }}>Monto Solicitado (Bs BOB):</label>
             <input
               type="number"
@@ -116,28 +137,34 @@ export default function Solicitudes({
               placeholder="Ej. 500"
               value={montoInput}
               onChange={(e) => setMontoInput(e.target.value)}
-              style={{ width: '100%', padding: '8px', marginTop: '4px' }}
+              style={{ width: '100%', padding: '8px', marginTop: '4px', boxSizing: 'border-box' }}
             />
           </div>
 
-          <div>
+          <div style={{ minWidth: 0 }}>
             <label style={{ fontSize: '13px', fontWeight: 'bold' }}>Fecha de Emisión:</label>
             <input
               type="date"
               disabled
               value={fechaHoy}
-              style={{ width: '100%', padding: '8px', marginTop: '4px', background: '#e2e8f0' }}
+              style={{
+                width: '100%',
+                padding: '8px',
+                marginTop: '4px',
+                background: '#e2e8f0',
+                boxSizing: 'border-box',
+              }}
             />
           </div>
 
-          <div style={{ gridColumn: '1 / -1' }}>
+          <div style={{ gridColumn: '1 / -1', minWidth: 0 }}>
             <label style={{ fontSize: '13px', fontWeight: 'bold' }}>Detalle / Concepto:</label>
             <input
               type="text"
               required
               value={detalleInput}
               onChange={(e) => setDetalleInput(e.target.value)}
-              style={{ width: '100%', padding: '8px', marginTop: '4px' }}
+              style={{ width: '100%', padding: '8px', marginTop: '4px', boxSizing: 'border-box' }}
             />
           </div>
 
@@ -171,8 +198,8 @@ export default function Solicitudes({
       </div>
 
       <h3>Solicitudes Registradas</h3>
-      <div style={{ overflowX: 'auto' }}>
-        <table>
+      <div style={{ width: '100%', overflowX: 'auto' }}>
+        <table style={{ width: '100%', minWidth: '540px', borderCollapse: 'collapse' }}>
           <thead>
             <tr>
               <th>Código</th>
