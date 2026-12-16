@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
+const API_BASE = import.meta.env.VITE_API_URL || 'https://proywebiii.onrender.com';
 const API_CATALOGOS = `${API_BASE}/api/catalogos`;
-const API_BASE = import.meta.env.VITE_API_URL || 'VITE_API_URL'; 
 
 export default function Catalogos({
   cuentasGlobales = [],
